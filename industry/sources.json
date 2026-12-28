@@ -313,7 +313,7 @@
       "name": "Motion Control Tips",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://www.motioncontroltips.com/feed/",
+        "feedUrl": "https://feeds.feedburner.com/MotionControlTips",
         "_aihot": {
           "initialBackfillLimit": 500
         }
@@ -333,7 +333,7 @@
       "name": "Linear Motion Tips",
       "kind": "rss",
       "config": {
-        "feedUrl": "https://www.linearmotiontips.com/feed/",
+        "feedUrl": "https://feeds.feedburner.com/LinearMotionTips",
         "_aihot": {
           "initialBackfillLimit": 500
         }
