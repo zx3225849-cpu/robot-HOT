@@ -1,5 +1,5 @@
 {
-  "$comment": "已核验公开 RSS/Atom 地址；官方广谱源和社区源依赖机器人相关性预筛。仅首次导入，既有数据库信源须在后台另行暂停。智元和宇树网页列表已用公开 HTML 解析验证，生产抓取仍需后台预览。",
+  "$comment": "已核验公开 RSS/Atom 地址；官方广谱源和社区源依赖机器人相关性预筛。仅首次导入，既有数据库信源须在后台另行暂停。智元和宇树网页列表已用公开 HTML 解析验证，生产抓取仍需后台预览。 新增 arXiv cs.RO 为预印本候选源，地址已核对，尚待在线预览并评估每日处理量。",
   "sources": [
     {
       "id": "rss-open-robotics",
@@ -203,6 +203,27 @@
         "宇树科技",
         "机器人",
         "媒体转载"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-arxiv-cs-ro",
+      "name": "arXiv cs.RO · 机器人预印本",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://rss.arxiv.org/rss/cs.RO",
+        "_aihot": {
+          "initialBackfillLimit": 5
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "机器人",
+        "预印本"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
