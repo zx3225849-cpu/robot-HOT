@@ -1,5 +1,5 @@
 {
-  "$comment": "已核验公开 RSS/Atom 地址；官方广谱源和社区源依赖机器人相关性预筛。仅首次导入，既有数据库信源须在后台另行暂停。智元和宇树网页列表已用公开 HTML 解析验证，生产抓取仍需后台预览。 新增 arXiv cs.RO 为预印本候选源，地址已核对，尚待在线预览并评估每日处理量。",
+  "$comment": "机器人信源。首次回填每源至多 500 条，原版仍有时间窗。独立日报全列表评分，arXiv 空时读取 recent。现有生产库需另行同步。",
   "sources": [
     {
       "id": "rss-open-robotics",
@@ -8,7 +8,7 @@
       "config": {
         "feedUrl": "https://www.openrobotics.org/blog?format=rss",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -29,7 +29,7 @@
       "config": {
         "feedUrl": "https://discourse.openrobotics.org/latest.rss",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T2",
@@ -50,7 +50,7 @@
       "config": {
         "feedUrl": "https://github.com/huggingface/lerobot/releases.atom",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -71,7 +71,7 @@
       "config": {
         "feedUrl": "https://github.com/ros-navigation/navigation2/releases.atom",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -92,7 +92,7 @@
       "config": {
         "feedUrl": "https://github.com/TheRobotStudio/SO-ARM100/releases.atom",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -113,7 +113,7 @@
       "config": {
         "feedUrl": "https://huggingface.co/blog/feed.xml",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -134,7 +134,7 @@
       "config": {
         "feedUrl": "https://blogs.nvidia.com/feed/",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -163,7 +163,7 @@
           "https://www.agibot.com/news/newsroom/"
         ],
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T1",
@@ -192,7 +192,7 @@
           "https://www.unitree.com/news/"
         ],
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T2",
@@ -214,7 +214,7 @@
       "config": {
         "feedUrl": "https://rss.arxiv.org/rss/cs.RO",
         "_aihot": {
-          "initialBackfillLimit": 5
+          "initialBackfillLimit": 500
         }
       },
       "tier": "T2",
@@ -224,6 +224,253 @@
       "tags": [
         "机器人",
         "预印本"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ieee",
+      "name": "IEEE Spectrum",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "机器人研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-hackaday",
+      "name": "Hackaday",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://hackaday.com/category/robots-hacks/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "工程实践"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-techcrunch",
+      "name": "TechCrunch",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://techcrunch.com/category/robotics/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "创业"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ran",
+      "name": "Robotics & Automation News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://roboticsandautomationnews.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "产业动态"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-motion",
+      "name": "Motion Control Tips",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.motioncontroltips.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "运动控制"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-linear",
+      "name": "Linear Motion Tips",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.linearmotiontips.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "执行器"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-symbotic",
+      "name": "Symbotic",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.symbotic.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "仓储工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-autostore",
+      "name": "AutoStore",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.autostoresystem.com/news",
+        "parseMode": "html",
+        "itemSelector": "a.card[href*=\"/news/\"]",
+        "titleSelector": "h3",
+        "publishedAtSelector": ".year",
+        "allowUrlPrefixes": [
+          "https://www.autostoresystem.com/news/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "客户与订单"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-cases",
+      "name": "AutoStore 案例",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.autostoresystem.com/cases",
+        "parseMode": "html",
+        "itemSelector": "a.card[href*=\"/cases/\"]",
+        "titleSelector": "h3",
+        "publishedAtSelector": ".year",
+        "allowUrlPrefixes": [
+          "https://www.autostoresystem.com/cases/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "落地复盘"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-geek",
+      "name": "Geek+",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.geekplus.com/resources/news",
+        "parseMode": "html",
+        "itemSelector": ".blog-item .contentdiv h3 a",
+        "allowUrlPrefixes": [
+          "https://www.geekplus.com/resources/news/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "物流项目"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-kion",
+      "name": "KION / Dematic",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.kiongroup.com/en/News-Stories/Press-Releases/",
+        "parseMode": "html",
+        "itemSelector": "kion-news-item",
+        "titleSelector": "h3",
+        "publishedAtSelector": "span[slot=date]",
+        "allowUrlPrefixes": [
+          "https://www.kiongroup.com/en/Press/"
+        ],
+        "linkSelector": "h3 a",
+        "_aihot": {
+          "initialBackfillLimit": 500
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "项目与订单"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
